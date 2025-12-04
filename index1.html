@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Stellar Academy — Home</title>
+  <meta name="description" content="Stellar Academy — An inclusive school for curious minds. Academics, admissions, staff, news & events." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- Root / Utility ---------- */
+    :root{
+      --accent:#0f4c81; /* deep blue */
+      --accent-2:#1ea7fd; /* light blue */
+      --muted:#6b7280;
+      --bg:#f7f9fc;
+      --card:#ffffff;
+      --radius:14px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;background:var(--bg);color:#0b1220;line-height:1.45;-webkit-font-smoothing:antialiased;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;height:auto;display:block}
+
+    /* ---------- Layout ---------- */
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    header{background:linear-gradient(90deg,var(--card),#eef6ff);backdrop-filter:saturate(120%);position:sticky;top:0;z-index:50;border-bottom:1px solid rgba(11,18,32,0.04)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:white;font-weight:800;font-size:18px}
+    nav ul{display:flex;gap:18px;align-items:center;margin:0;padding:0;list-style:none}
+    .btn{background:var(--accent);color:white;padding:10px 14px;border-radius:10px;font-weight:600}
+
+    /* mobile nav */
+    .nav-toggle{display:none;border:0;background:transparent;font-size:20px}
+    @media (max-width:880px){
+      nav ul{position:fixed;right:12px;top:72px;background:var(--card);box-shadow:0 8px 30px rgba(11,18,32,0.08);flex-direction:column;padding:14px;border-radius:12px;display:none}
+      nav ul.open{display:flex}
+      .nav-toggle{display:block}
+    }
+
+    /* ---------- Hero ---------- */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:30px;align-items:center;padding:44px 0}
+    .hero h1{font-size:34px;margin:0 0 12px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .card{background:var(--card);padding:18px;border-radius:var(--radius);box-shadow:0 6px 24px rgba(11,18,32,0.06)}
+    .quick-list{display:flex;gap:12px;flex-wrap:wrap}
+    .quick{padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfdff);min-width:140px}
+    .cta-row{display:flex;gap:12px;margin-top:12px}
+
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr;}
+      .hero h1{font-size:28px}
+    }
+
+    /* ---------- Features & Grid ---------- */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+    .feature{padding:18px;border-radius:12px;background:linear-gradient(180deg,#fff,#fcfdff);border:1px solid rgba(11,18,32,0.03)}
+    @media (max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){.grid{grid-template-columns:1fr}}
+
+    /* ---------- Staff carousel ---------- */
+    .staff-wrap{display:flex;gap:14px;overflow:hidden;padding:18px}
+    .teacher{min-width:220px;background:linear-gradient(180deg,#fff,#fbfdff);padding:12px;border-radius:12px}
+
+    /* ---------- Footer ---------- */
+    footer{margin-top:36px;padding:36px 0;color:var(--muted)}
+
+    /* ---------- Utilities ---------- */
+    h2{margin:0 0 10px}
+    .muted{color:var(--muted)}
+    .pill{display:inline-block;padding:6px 10px;background:rgba(30,167,253,0.12);border-radius:999px;color:var(--accent-2);font-weight:600;font-size:13px}
+
+    /* contact form */
+    form{display:grid;gap:10px}
+    input,textarea,select{padding:10px;border-radius:10px;border:1px solid rgba(11,18,32,0.08);font-family:inherit}
+    textarea{min-height:110px}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* subtle responsive image grid */
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+    .gallery .item{height:120px;border-radius:8px;background-size:cover;background-position:center}
+    @media (max-width:980px){.gallery{grid-template-columns:repeat(2,1fr)}}
+
+    /* simple footer layout */
+    .footer-grid{display:grid;grid-template-columns:1fr 220px;gap:20px}
+    @media (max-width:640px){.footer-grid{grid-template-columns:1fr}}
+
+    /* tiny helpers */
+    .text-center{text-align:center}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">SA</div>
+        <div>
+          <div style="font-weight:700">Stellar Academy</div>
+          <div class="small">Inspiring curious minds</div>
+        </div>
+      </div>
+
+      <nav>
+        <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+        <ul id="mainNav">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#academics">Academics</a></li>
+          <li><a href="#admissions">Admissions</a></li>
+          <li><a href="#staff">Staff</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#" class="btn">Apply Now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <div class="container">
+      <section class="hero">
+        <div>
+          <div class="pill">Open day — Jan 15, 2026</div>
+          <h1>Welcome to Stellar Academy — where learning meets wonder</h1>
+          <p class="muted">We provide a balanced education with strong academics, creative arts and character formation. Programs from Early Years through Secondary.</p>
+
+          <div class="card">
+            <div class="quick-list">
+              <div class="quick"><strong>Safe campus</strong><div class="small">24/7 security & CCTV</div></div>
+              <div class="quick"><strong>Small classes</strong><div class="small">Average 18 students</div></div>
+              <div class="quick"><strong>Sports & arts</strong><div class="small">Holistic development</div></div>
+            </div>
+
+            <div class="cta-row">
+              <a href="#admissions" class="btn">Start application</a>
+              <a href="#about" class="small">Learn more →</a>
+            </div>
+          </div>
+
+          <div class="grid" style="margin-top:18px">
+            <div class="feature">
+              <h2>Our Curriculum</h2>
+              <p class="small muted">A modern curriculum blending STEM, humanities and life skills — with project-based learning.</p>
+            </div>
+            <div class="feature">
+              <h2>After School</h2>
+              <p class="small muted">Clubs, robotics, music and community service programs.</p>
+            </div>
+            <div class="feature">
+              <h2>Scholarships</h2>
+              <p class="small muted">Need-based awards and merit scholarships available.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="card">
+            <h3 class="text-center">Quick facts</h3>
+            <ul style="padding-left:18px;color:var(--muted)">
+              <li>Founded: 2010</li>
+              <li>Students: 820</li>
+              <li>Teachers: 54</li>
+              <li>Accredited</li>
+            </ul>
+            <hr />
+            <div style="text-align:center">
+              <img src="https://images.unsplash.com/photo-1596496059261-66d60a1f5a63?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Campus image" style="border-radius:8px;margin-bottom:8px">
+              <div class="small muted">Beautiful tree-lined campus</div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- About -->
+      <section id="about" style="margin-top:26px">
+        <div class="card">
+          <div style="display:flex;gap:20px;align-items:center">
+            <div style="flex:1">
+              <h2>About Stellar Academy</h2>
+              <p class="muted">Stellar Academy is a co-educational independent school focused on building curious thinkers and well-rounded citizens. We believe in hands-on learning, strong pastoral care, and preparing students for global citizenship.</p>
+              <p class="small muted">Mission: To ignite curiosity and develop character through excellent teaching and community partnership.</p>
+            </div>
+            <div style="width:220px;text-align:center">
+              <div style="padding:10px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfdff)">📚</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Academics -->
+      <section id="academics" style="margin-top:18px">
+        <h2>Academics & Programs</h2>
+        <div class="grid" style="margin-top:8px">
+          <div class="feature">
+            <h3>Early Years</h3>
+            <p class="small muted">Play-based learning for our youngest learners with strong emphasis on language and social skills.</p>
+          </div>
+          <div class="feature">
+            <h3>Primary</h3>
+            <p class="small muted">Balanced literacy, numeracy and inquiry learning with specialist lessons in art and music.</p>
+          </div>
+          <div class="feature">
+            <h3>Secondary</h3>
+            <p class="small muted">Rigorous subject choices, career guidance and university preparation.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Admissions -->
+      <section id="admissions" style="margin-top:18px">
+        <div class="card">
+          <h2>Admissions</h2>
+          <p class="small muted">Start your application by filling the form below. Admissions open year-round; places limited.</p>
+
+          <form id="admissionForm" style="margin-top:12px">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <input name="firstName" placeholder="First name" required />
+              <input name="lastName" placeholder="Last name" required />
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px">
+              <input name="email" placeholder="Parent email" type="email" required />
+              <input name="phone" placeholder="Phone" required />
+            </div>
+            <select name="program">
+              <option value="early">Early Years</option>
+              <option value="primary">Primary</option>
+              <option value="secondary">Secondary</option>
+            </select>
+            <textarea name="notes" placeholder="Anything we should know?"></textarea>
+            <div style="display:flex;gap:10px;align-items:center">
+              <button type="submit" class="btn">Submit application</button>
+              <div id="formMsg" class="small muted"></div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Staff -->
+      <section id="staff" style="margin-top:18px">
+        <h2>Meet our staff</h2>
+        <div class="staff-wrap card" id="staffList">
+          <!-- teachers inserted by JS -->
+        </div>
+      </section>
+
+      <!-- Gallery -->
+      <section style="margin-top:18px">
+        <h2>Campus life</h2>
+        <div class="gallery">
+          <div class="item" style="background-image:url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=600&auto=format&fit=crop')"></div>
+          <div class="item" style="background-image:url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=600&auto=format&fit=crop')"></div>
+          <div class="item" style="background-image:url('https://images.unsplash.com/photo-1556012018-3f4e3f7c7e27?q=80&w=600&auto=format&fit=crop')"></div>
+          <div class="item" style="background-image:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=600&auto=format&fit=crop')"></div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" style="margin-top:18px">
+        <div class="card">
+          <div class="footer-grid">
+            <div>
+              <h3>Get in touch</h3>
+              <p class="small muted">Phone: +234 800 000 0000<br/>Email: admissions@stellaracademy.edu</p>
+              <p class="small">Address: 12 Galaxy Road, Learningtown</p>
+            </div>
+            <div>
+              <h3>Newsletter</h3>
+              <form id="newsForm">
+                <input name="email" placeholder="Your email" required />
+                <button class="btn" type="submit" style="margin-top:6px">Subscribe</button>
+              </form>
+              <div id="newsMsg" class="small muted" style="margin-top:8px"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="container">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
+            <div>© <strong>Stellar Academy</strong> 2010—<span id="year"></span></div>
+            <div class="small muted">Designed with care • Accessible • Mobile friendly</div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    // Small interactive scripts: mobile nav, form handling, staff rendering, simple accessibility
+    (function(){
+      // year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // mobile nav toggle
+      const toggle = document.querySelector('.nav-toggle');
+      const nav = document.getElementById('mainNav');
+      toggle.addEventListener('click', ()=>{
+        const open = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open);
+      });
+
+      // smooth scroll for internal anchors
+      document.querySelectorAll('a[href^="#"]').forEach(a=>{
+        a.addEventListener('click', function(e){
+          const href = this.getAttribute('href');
+          if(href.length>1){
+            e.preventDefault();
+            document.querySelector(href).scrollIntoView({behavior:'smooth',block:'start'});
+            if(nav.classList.contains('open')) nav.classList.remove('open');
+          }
+        })
+      });
+
+      // admission form fake submit (stores to localStorage as demo)
+      const adm = document.getElementById('admissionForm');
+      adm.addEventListener('submit', function(e){
+        e.preventDefault();
+        const fm = new FormData(adm);
+        const record = Object.fromEntries(fm.entries());
+        // very light validation
+        if(!record.firstName || !record.email){
+          document.getElementById('formMsg').textContent = 'Please complete required fields';
+          return;
+        }
+        const applications = JSON.parse(localStorage.getItem('applications')||'[]');
+        record.submittedAt = new Date().toISOString();
+        applications.push(record);
+        localStorage.setItem('applications', JSON.stringify(applications));
+        adm.reset();
+        document.getElementById('formMsg').textContent = 'Application saved (demo). We will contact you soon.';
+      });
+
+      // Newsletter form demo
+      document.getElementById('newsForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        const email = e.target.email.value;
+        if(!email.includes('@')){ document.getElementById('newsMsg').textContent = 'Enter a valid email'; return }
+        const list = JSON.parse(localStorage.getItem('subscribers')||'[]');
+        list.push({email,added:new Date().toISOString()});
+        localStorage.setItem('subscribers', JSON.stringify(list));
+        e.target.reset();
+        document.getElementById('newsMsg').textContent = 'Thanks for subscribing (demo)';
+      });
+
+      // staff data (could be loaded from server)
+      const teachers = [
+        {name:'Aisha Bello',role:'Principal',bio:'Leadership & Curriculum'},
+        {name:'Samuel Okoro',role:'Head of Science',bio:'Physics & STEM lead'},
+        {name:'Grace Mensah',role:'Head of Arts',bio:'Music & Visual arts'},
+        {name:'Daniel Eze',role:'Sports Coach',bio:'Physical education & games'}
+      ];
+      const staffEl = document.getElementById('staffList');
+      teachers.forEach(t =>{
+        const div = document.createElement('div');
+        div.className = 'teacher';
+        div.innerHTML = `<strong>${t.name}</strong><div class="small muted">${t.role}</div><p class="small" style="margin-top:8px">${t.bio}</p>`;
+        staffEl.appendChild(div);
+      });
+
+      // simple auto-scroll carousel for staff
+      let pos = 0;
+      function step(){
+        pos += 1;
+        if(pos > staffEl.scrollWidth - staffEl.clientWidth) pos = 0;
+        staffEl.scrollTo({left:pos,behavior:'smooth'});
+      }
+      let car = setInterval(step,2200);
+      staffEl.addEventListener('mouseenter', ()=>clearInterval(car));
+      staffEl.addEventListener('mouseleave', ()=>car = setInterval(step,2200));
+
+      // Accessibility: reduce motion pref
+      const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if(mq.matches){
+        staffEl.style.scrollBehavior = 'auto';
+        clearInterval(car);
+      }
+    })();
+  </script>
+</body>
+</html>
